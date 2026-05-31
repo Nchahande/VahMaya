@@ -1,0 +1,691 @@
+/*
+Theme Name: Woostify Child
+Template: woostify
+*/
+
+/* =========================================
+   1) Secondary Header Navigation (Desktop)
+   ========================================= */
+
+.vhm-clean-nav {
+  background: #f7f1f3;
+  border-top: 1px solid #e8d9de;
+  border-bottom: 1px solid #e8d9de;
+  position: relative;
+  z-index: 120;
+}
+
+.vhm-clean-inner {
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.vhm-clean-menu,
+.vhm-clean-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vhm-clean-menu {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.vhm-clean-menu > li {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.vhm-clean-menu > li > a {
+  display: inline-flex;
+  align-items: center;
+  color: #2b1f24;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.vhm-clean-menu > li > a:hover {
+  color: #b76e79;
+}
+
+.vhm-clean-menu > li.menu-item-has-children > a::after {
+  content: " ▾";
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+.vhm-clean-menu > li > .sub-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  min-width: 340px;
+  max-width: 92vw;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid #e8d9de;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+}
+
+.vhm-clean-menu > li:hover > .sub-menu,
+.vhm-clean-menu > li:focus-within > .sub-menu {
+  display: block;
+}
+
+.vhm-clean-menu .sub-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.vhm-clean-menu .sub-menu li a {
+  display: block;
+  padding: 6px 0;
+  color: #444;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.vhm-clean-menu .sub-menu li a:hover {
+  color: #b76e79;
+}
+
+/* ===================================================
+   2) Gold Standard Shop / Category Layout + Styling
+   =================================================== */
+
+:root {
+  --vhm-shop-max-width: 1460px;
+  --vhm-shop-column-gap: 22px;
+  --vhm-shop-sidebar-width: 276px;
+  --vhm-shop-toolbar-height: 50px;
+  --vhm-shop-toolbar-gap: 12px;
+  --vhm-shop-top-align: 18px;
+  --vhm-price-content-nudge: 36px;
+}
+
+.woocommerce-page .site-content {
+  padding-top: 20px;
+}
+
+/* Desktop architecture: one stable container + deliberate vertical rhythm. */
+@media (min-width: 992px) {
+  body.woocommerce-page.has-sidebar.left-sidebar #content > .woostify-container {
+    display: grid !important;
+    grid-template-columns: var(--vhm-shop-sidebar-width) minmax(0, 1fr) !important;
+    column-gap: var(--vhm-shop-column-gap) !important;
+    align-items: start !important;
+    width: min(var(--vhm-shop-max-width), calc(100% - 32px)) !important;
+    max-width: var(--vhm-shop-max-width) !important;
+    margin-inline: auto !important;
+  }
+
+  /* Neutralize Woostify inline sidebar widths/paddings. */
+  body.woocommerce-page.has-sidebar.left-sidebar.has-sidebar:not(.offcanvas-sidebar) #secondary,
+  body.woocommerce-page.has-sidebar.left-sidebar.has-sidebar:not(.offcanvas-sidebar) #primary {
+    width: auto !important;
+  }
+
+  body.woocommerce-page.has-sidebar.left-sidebar #primary.content-area,
+  body.woocommerce-page.has-sidebar.left-sidebar #secondary.shop-widget {
+    float: none !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  body.woocommerce-page.has-sidebar.left-sidebar #primary.content-area {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    padding: 0 !important;
+  }
+
+  body.woocommerce-page.has-sidebar.left-sidebar #secondary.shop-widget {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    padding: 0 !important;
+    position: static !important;
+    top: auto !important;
+    /* Start sidebar at same baseline as sorting row. */
+    margin-top: var(--vhm-shop-top-align) !important;
+  }
+
+  /* Exact row mapping for Filter Everything price widget:
+     row 1 = sorting row (header),
+     row 2 = first product row start (inputs + slider). */
+  body.woocommerce-page #secondary.shop-widget .wpc-filters-section.wpc-filter-_price {
+    display: grid;
+    grid-template-rows: var(--vhm-shop-toolbar-height) auto;
+    align-items: start;
+    padding-top: 0 !important;
+  }
+
+  body.woocommerce-page #secondary.shop-widget .wpc-filters-section.wpc-filter-_price .wpc-filter-header {
+    grid-row: 1;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+    margin: 0 !important;
+    min-height: var(--vhm-shop-toolbar-height);
+  }
+
+  body.woocommerce-page #secondary.shop-widget .wpc-filters-section.wpc-filter-_price .wpc-filter-title {
+    margin: 0 !important;
+    line-height: 1.2;
+  }
+
+  body.woocommerce-page #secondary.shop-widget .wpc-filters-section.wpc-filter-_price .wpc-filter-content {
+    grid-row: 2;
+    padding-top: calc(var(--vhm-shop-toolbar-gap) + var(--vhm-price-content-nudge));
+  }
+}
+
+/* Top toolbar: fixed rhythm so sidebar offset remains stable across pages. */
+.woocommerce .woostify-sorting {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: var(--vhm-shop-toolbar-gap);
+  min-height: var(--vhm-shop-toolbar-height);
+}
+
+.woocommerce .woostify-toolbar-left {
+  min-height: var(--vhm-shop-toolbar-height);
+  display: flex;
+  align-items: center;
+}
+
+.woocommerce .woocommerce-result-count {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.woocommerce .woocommerce-ordering {
+  margin: 0;
+}
+
+/* Sidebar cards */
+#secondary.shop-widget .widget,
+#secondary .widget,
+.wpc-filters-widget-content,
+.filter-everything-widget,
+.woof .woof_container {
+  background: #fff;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.05);
+  margin-bottom: 14px;
+  padding: 14px;
+}
+
+/* Titles */
+#secondary .widget-title,
+#secondary .widget h2,
+#secondary .widget h3,
+#secondary .widget h4,
+.wpc-filter-title,
+.woof .woof_container h4 {
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+
+#secondary .widget-title .woostify-svg-icon,
+#secondary .widget-title i {
+  display: none !important;
+}
+
+/* Inputs/selects */
+#secondary select,
+#secondary .widget select,
+.woocommerce .woocommerce-ordering select,
+.wpc-filters-widget-content select,
+.woof .woof_select,
+.woof .chosen-container {
+  box-sizing: border-box;
+  max-width: 100%;
+  width: 100% !important;
+}
+
+#secondary select,
+#secondary .widget select,
+.woocommerce .woocommerce-ordering select,
+.wpc-filters-widget-content select,
+.woof .woof_select,
+.woof .chosen-single {
+  background: #fff;
+  border: 1px solid #d5dce8;
+  border-radius: 10px;
+  color: #334155;
+  font-size: 14px;
+  height: 42px;
+  padding: 0 12px;
+}
+
+#secondary select:focus,
+#secondary .widget select:focus,
+.woocommerce .woocommerce-ordering select:focus,
+.wpc-filters-widget-content select:focus,
+.woof .woof_select:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+/* Price slider */
+.widget_price_filter .price_slider {
+  margin: 10px 4px 14px;
+}
+
+.widget_price_filter .ui-slider {
+  background: #e2e8f0;
+  border-radius: 999px;
+  height: 4px;
+}
+
+.widget_price_filter .ui-slider .ui-slider-range {
+  background: #1d4ed8;
+}
+
+.widget_price_filter .ui-slider .ui-slider-handle {
+  background: #fff;
+  border: 2px solid #1d4ed8;
+  border-radius: 50%;
+  height: 14px;
+  top: -5px;
+  width: 14px;
+}
+
+.widget_price_filter .price_label {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Buttons */
+#secondary .button,
+#secondary button,
+.widget_price_filter .button,
+.woocommerce ul.products li.product .button {
+  background: #1e3a8a;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  min-height: 38px;
+  padding: 8px 14px;
+}
+
+#secondary .button:hover,
+#secondary button:hover,
+.widget_price_filter .button:hover,
+.woocommerce ul.products li.product .button:hover {
+  background: #1b326f;
+  color: #fff;
+}
+
+/* Lists */
+#secondary ul,
+#secondary .widget ul,
+.wpc-filters-widget-content ul,
+.woof .woof_list {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+#secondary li,
+#secondary .widget li,
+.wpc-filters-widget-content li,
+.woof .woof_list li {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0;
+  padding: 6px 0;
+}
+
+/* Product cards */
+.woocommerce ul.products {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 18px;
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+  margin: 0 !important;
+}
+
+.woocommerce ul.products li.product,
+.woocommerce ul.products[class*="columns-"] li.product {
+  background: #fff;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.05);
+  float: none !important;
+  margin: 0 !important;
+  padding: 12px;
+  height: 100%;
+  display: flex;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  width: auto !important;
+}
+
+.woocommerce ul.products li.product .product-loop-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.woocommerce ul.products li.product .product-loop-image-wrapper {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.woocommerce ul.products li.product .product-loop-image-wrapper > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.woocommerce ul.products li.product:hover {
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.1);
+  transform: translateY(-2px);
+}
+
+.woocommerce ul.products li.product img {
+  border-radius: 10px;
+  margin-bottom: 10px !important;
+  object-fit: contain;
+  height: 100%;
+  display: block;
+  width: 100%;
+}
+
+.woocommerce ul.products li.product .product-loop-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+  display: -webkit-box;
+  color: #111827 !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 6px !important;
+  min-height: 42px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.woocommerce ul.products li.product .price {
+  color: #0f172a !important;
+  font-size: 17px !important;
+  font-weight: 700;
+  margin-bottom: 12px !important;
+}
+
+.woocommerce ul.products li.product .button {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* =========================================
+   3) Responsive
+   ========================================= */
+
+@media (max-width: 1200px) {
+  .woocommerce ul.products {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 991px) {
+  .vhm-clean-nav {
+    display: none !important;
+  }
+
+  .woocommerce .woostify-sorting {
+    display: block;
+    min-height: 0;
+  }
+
+  .woocommerce .woocommerce-result-count,
+  .woocommerce .woocommerce-ordering {
+    float: none !important;
+    width: 100%;
+  }
+
+  .woocommerce .woocommerce-ordering {
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+
+  .woocommerce .woocommerce-ordering select {
+    width: 100%;
+  }
+
+  .woocommerce ul.products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px;
+  }
+
+  #secondary.shop-widget .widget,
+  #secondary .widget,
+  .wpc-filters-widget-content,
+  .woof .woof_container {
+    border-radius: 12px;
+    margin-bottom: 12px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .woocommerce ul.products {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* =========================================
+   4) Premium Filter Visual System
+   ========================================= */
+
+/* Keep structure, upgrade aesthetics to premium/minimal look. */
+@media (min-width: 992px) {
+  #secondary.shop-widget {
+    padding-right: 6px;
+  }
+}
+
+#secondary.shop-widget .widget,
+#secondary .widget,
+.wpc-filters-widget-content,
+.filter-everything-widget,
+.woof .woof_container {
+  background: #fff !important;
+  border: 0 !important;
+  border-bottom: 1px solid #eceff3 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 0 !important;
+  padding: 0 0 20px !important;
+}
+
+#secondary.shop-widget .widget + .widget,
+#secondary .widget + .widget,
+.woof .woof_container + .woof_container {
+  padding-top: 20px !important;
+}
+
+#secondary .widget:last-child,
+.woof .woof_container:last-child {
+  border-bottom: 0 !important;
+}
+
+#secondary .widget-title,
+#secondary .widget h2,
+#secondary .widget h3,
+#secondary .widget h4,
+.wpc-filter-title,
+.woof .woof_container h4 {
+  color: #0f172a !important;
+  font-size: 22px;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0 0 14px !important;
+}
+
+#secondary.shop-widget .widget p,
+#secondary.shop-widget .widget label,
+#secondary.shop-widget .widget li,
+.woof .woof_container label,
+.woof .woof_list li {
+  color: #374151 !important;
+  font-size: 16px !important;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* Premium controls */
+#secondary select,
+#secondary .widget select,
+.wpc-filters-widget-content select,
+.woof .woof_select,
+.woof .chosen-single {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #f8fafc !important;
+  border: 1px solid #e6eaf0 !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: #334155 !important;
+  font-size: 16px !important;
+  font-weight: 500;
+  height: 54px !important;
+  padding: 0 16px !important;
+}
+
+#secondary select:focus,
+#secondary .widget select:focus,
+.wpc-filters-widget-content select:focus,
+.woof .woof_select:focus {
+  border-color: #c4ccd8 !important;
+  box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Native Woo price slider */
+#secondary .widget_price_filter .price_slider_wrapper {
+  margin-top: 6px;
+}
+
+#secondary .widget_price_filter .ui-slider {
+  background: #d9dee7 !important;
+  border-radius: 999px;
+  height: 5px !important;
+}
+
+#secondary .widget_price_filter .ui-slider .ui-slider-range {
+  background: #0f172a !important;
+}
+
+#secondary .widget_price_filter .ui-slider .ui-slider-handle {
+  background: #fff !important;
+  border: 2px solid #0f172a !important;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+  height: 18px !important;
+  top: -7px !important;
+  width: 18px !important;
+}
+
+#secondary .widget_price_filter .price_slider_amount {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+#secondary .widget_price_filter .price_label {
+  color: #64748b !important;
+  font-size: 14px !important;
+  font-weight: 500;
+}
+
+#secondary .widget_price_filter .button {
+  background: #0f172a !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  min-height: 36px !important;
+  padding: 8px 14px !important;
+  text-transform: uppercase;
+}
+
+#secondary .widget_price_filter .button:hover {
+  background: #111827 !important;
+}
+
+/* Checkbox/radio polish for premium filter feel */
+#secondary input[type="checkbox"],
+#secondary input[type="radio"] {
+  accent-color: #0f172a;
+  height: 18px;
+  margin-right: 8px;
+  width: 18px;
+}
+
+@media (max-width: 991px) {
+  #secondary.shop-widget .widget,
+  #secondary .widget,
+  .wpc-filters-widget-content,
+  .woof .woof_container {
+    border: 1px solid #eceff3 !important;
+    border-radius: 14px !important;
+    margin-bottom: 12px !important;
+    padding: 14px !important;
+  }
+
+  #secondary .widget-title,
+  #secondary .widget h2,
+  #secondary .widget h3,
+  #secondary .widget h4,
+  .wpc-filter-title,
+  .woof .woof_container h4 {
+    font-size: 18px !important;
+    margin-bottom: 12px !important;
+  }
+}

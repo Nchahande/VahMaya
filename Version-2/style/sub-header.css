@@ -1,0 +1,211 @@
+    /* ── SUB-HEADER ──────────────────────────────────────────────────────────
+       Reuses from header.css : .container
+       Reuses from global.css : all CSS variables
+    ── */
+
+    .sub-header {
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        z-index: 98;
+        height: 48px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+    }
+
+    /* Ensure container fills the flex sub-header to match header's 1320px width */
+    .sub-header .container {
+        width: 100%;
+    }
+
+    /* ── Nav list — equally spaced across full width ── */
+    .sh-nav {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 100%;
+        height: 100%;
+    }
+
+    .sh-item {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ── Top-level link ── */
+    .sh-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 16px;
+        height: 100%;
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: color var(--transition);
+        border-radius: 0;
+        width: 100%;
+    }
+
+    .sh-item:hover > .sh-link,
+    .sh-item:focus-within > .sh-link {
+        color: var(--accent);
+    }
+
+    /* Active page */
+    .sh-item.active > .sh-link {
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    /* ── Separator — flex: 0 so it doesn't affect space-around distribution ── */
+    .sh-sep {
+        flex: 0 0 1px;
+        width: 1px;
+        height: 16px;
+        background: var(--border);
+        pointer-events: none;
+    }
+
+    /* ── Dropdown panel ── */
+    .sh-dropdown {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 50%;
+        transform: translateX(-50%) translateY(-6px);
+        min-width: 260px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        z-index: 10;
+    }
+
+    /* Bridge the 4px gap so the hover chain stays alive as the
+       cursor moves from the nav link down into the dropdown panel.
+       overflow:hidden was removed from .sh-dropdown so this ::before
+       is no longer clipped and can actually reach the gap. */
+    .sh-dropdown::before {
+        content: '';
+        position: absolute;
+        top: -8px;
+        left: 0;
+        right: 0;
+        height: 8px;
+    }
+
+    .sh-item:hover .sh-dropdown,
+    .sh-item:focus-within .sh-dropdown {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        pointer-events: auto;
+    }
+
+    /* First item (Foundation) — pin dropdown to left edge */
+    .sh-item:first-child .sh-dropdown {
+        left: 0;
+        transform: translateY(-6px);
+    }
+    .sh-item:first-child:hover .sh-dropdown,
+    .sh-item:first-child:focus-within .sh-dropdown {
+        transform: translateY(0);
+    }
+
+    /* Last item (New Arrivals) — pin dropdown to right edge */
+    .sh-item:last-child .sh-dropdown {
+        left: auto;
+        right: 0;
+        transform: translateY(-6px);
+    }
+    .sh-item:last-child:hover .sh-dropdown,
+    .sh-item:last-child:focus-within .sh-dropdown {
+        transform: translateY(0);
+    }
+
+    /* ── Dropdown links — reuses .sd-category-list li a pattern ── */
+    .sh-dropdown-list {
+        list-style: none;
+        padding: 8px;
+    }
+
+    .sh-dropdown-list li a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 12px;
+        border-radius: 9px;
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.875rem;
+        white-space: nowrap;
+        transition: background 0.18s, color 0.18s;
+    }
+
+    .sh-dropdown-list li a:hover {
+        background: var(--accent-light);
+        color: var(--accent);
+    }
+
+    .sh-dd-chevron {
+        font-size: 9px;
+        color: var(--muted);
+        transition: color 0.18s, transform 0.18s;
+        flex-shrink: 0;
+    }
+
+    .sh-dropdown-list li a:hover .sh-dd-chevron {
+        color: var(--accent);
+        transform: translateX(2px);
+    }
+
+    /* ── Top-level dropdown toggle chevron ── */
+    .sh-toggle-chevron {
+        font-size: 10px;
+        color: var(--muted);
+        transition: transform var(--transition), color var(--transition);
+        margin-left: 4px;
+    }
+
+    .sh-item:hover .sh-toggle-chevron,
+    .sh-item:focus-within .sh-toggle-chevron {
+        transform: rotate(180deg);
+        color: var(--accent);
+    }
+
+    /* ── JS-controlled open state (used on mobile touch) ── */
+    .sh-item.open .sh-dropdown {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        pointer-events: auto;
+    }
+    .sh-item.open:first-child .sh-dropdown,
+    .sh-item.open:last-child .sh-dropdown {
+        transform: translateY(0);
+    }
+    .sh-item.open .sh-toggle-chevron {
+        transform: rotate(180deg);
+        color: var(--accent);
+    }
+    .sh-item.open > .sh-link {
+        color: var(--accent);
+    }
+
+    /* ── Mobile — hidden; categories live in the hamburger drawer ── */
+    @media (max-width: 768px) {
+        .sub-header {
+            display: none;
+        }
+    }

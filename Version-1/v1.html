@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Header Component</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="row">
+
+      <!-- COL 1: LOGO -->
+      <div class="col-logo">
+      <div class="logo">
+        <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <span class="logo-text">VahMaya</span>
+      </div>
+
+      </div><!-- /col-logo -->
+
+      <!-- COL 2: SEARCH -->
+      <div class="col-search">
+      <div class="search_box">
+        <div class="search-wrapper" id="searchWrapper">
+          <input type="search" id="search-input" placeholder="Search makeup, skincare, brands…" autocomplete="off"/>
+          <button class="search-icon-btn" id="searchToggle" aria-label="Toggle search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+        </div>
+      </div>
+      </div><!-- /col-search -->
+
+      <!-- COL 3: NAV -->
+      <div class="col-nav">
+      <div class="left_nav">
+        <div class="nav-actions">
+
+          <!-- CART -->
+          <div class="cart">
+            <a href="/cart" class="cart-btn" aria-label="Cart">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span class="cart-badge">3</span>
+            </a>
+          </div>
+
+          <!-- PROFILE -->
+          <div class="user_profile">
+            <div class="profile-btn" id="profileBtn">
+              <div class="profile-avatar">A</div>
+              <span class="profile-name">Arjun</span>
+              <span class="profile-chevron"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-header">
+                <div class="dropdown-avatar-lg"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <div class="dropdown-user-info">
+                  <div class="dropdown-username">Arjun Sharma</div>
+                  <div class="dropdown-email">arjun@example.com</div>
+                </div>
+              </div>
+              <ul class="dropdown-menu">
+                <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> My Profile</a></li>
+                <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> My Orders</a></li>
+                <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> Wishlist</a></li>
+                <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg> Payments</a></li>
+                <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings</a></li>
+                <div class="dropdown-divider"></div>
+                <li class="logout"><a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Log Out</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      </div><!-- /col-nav -->
+
+      <!-- MOBILE ACTIONS -->
+      <div class="mobile-actions">
+        <a href="/cart" class="cart-btn" aria-label="Cart" style="position:relative;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge">3</span>
+        </a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH DROPDOWN (full-width, below header) -->
+<div class="search-dropdown" id="searchDropdown">
+  <div class="sd-inner">
+    <div class="sd-results" id="sdResults">
+      <!-- populated by JS -->
+    </div>
+    <div class="sd-categories" id="sdCategories">
+      <div class="sd-section-title">Browse Categories</div>
+      <ul class="sd-category-list">
+        <li><a href="#"><span class="cat-icon">🎨</span>Foundation</a></li>
+        <li><a href="#"><span class="cat-icon">💄</span>Lip Colour</a></li>
+        <li><a href="#"><span class="cat-icon">👁️</span>Eye Makeup</a></li>
+        <li><a href="#"><span class="cat-icon">✨</span>Skincare</a></li>
+        <li><a href="#"><span class="cat-icon">💧</span>Serums</a></li>
+        <li><a href="#"><span class="cat-icon">🧴</span>Cleansers</a></li>
+        <li><a href="#"><span class="cat-icon">☀️</span>SPF & Sun</a></li>
+        <li><a href="#"><span class="cat-icon">⭐</span>New Arrivals</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="demo">
+  <h2>Header Component</h2>
+  Click the <strong style="color:var(--accent)">search icon</strong> then start typing to see autocomplete &amp; product results.
+</div>
+
+<script>
+  // ── Product data (makeup ecommerce)
+  const PRODUCTS = [
+    { name: 'Matte Foundation SPF15', brand: 'Fenty Beauty', price: '₹2,499', emoji: '🧴', tags: ['foundation','matte','spf','fenty'] },
+    { name: 'Velvet Lip Liner', brand: 'Charlotte Tilbury', price: '₹1,899', emoji: '💄', tags: ['lip','liner','velvet','charlotte'] },
+    { name: 'Mascara Volume XXL', brand: 'Maybelline', price: '₹699', emoji: '🪄', tags: ['mascara','volume','eye','maybelline'] },
+    { name: 'Glow Serum Vitamin C', brand: 'The Ordinary', price: '₹999', emoji: '✨', tags: ['serum','vitamin','glow','ordinary','skin'] },
+    { name: 'Hydra Boost Moisturizer', brand: 'Neutrogena', price: '₹849', emoji: '💧', tags: ['moisturizer','hydra','skin','neutrogena'] },
+    { name: 'Brow Pencil Ultra Slim', brand: 'NYX', price: '₹549', emoji: '✏️', tags: ['brow','pencil','eyebrow','nyx'] },
+    { name: 'Setting Spray 24hr', brand: 'Urban Decay', price: '₹1,299', emoji: '💦', tags: ['setting','spray','urban','decay'] },
+    { name: 'Contour Palette Pro', brand: 'Morphe', price: '₹1,799', emoji: '🎨', tags: ['contour','palette','morphe','highlight'] },
+    { name: 'Rose Blush Duo', brand: 'NARS', price: '₹2,199', emoji: '🌹', tags: ['blush','rose','nars','cheek'] },
+    { name: 'Nude Eyeshadow Palette', brand: 'Urban Decay', price: '₹3,499', emoji: '👁️', tags: ['eyeshadow','palette','nude','eye'] },
+    { name: 'Lip Gloss Crystal', brand: 'MAC', price: '₹1,450', emoji: '💋', tags: ['gloss','lip','mac','crystal'] },
+    { name: 'BB Cream Light Coverage', brand: 'Lakme', price: '₹349', emoji: '🫧', tags: ['bb','cream','coverage','lakme'] },
+    { name: 'Retinol Night Cream', brand: 'Olay', price: '₹1,299', emoji: '🌙', tags: ['retinol','night','cream','olay','skin'] },
+    { name: 'Sunscreen SPF50 PA+++', brand: 'Minimalist', price: '₹599', emoji: '☀️', tags: ['spf','sunscreen','minimalist','sun'] },
+    { name: 'Micellar Cleansing Water', brand: 'Bioderma', price: '₹899', emoji: '🫗', tags: ['micellar','cleanser','bioderma','remove'] },
+  ];
+
+  const SUGGESTIONS = [
+    'foundation for dry skin', 'matte lipstick', 'waterproof mascara',
+    'vitamin c serum', 'spf sunscreen', 'eyeshadow palette nude',
+    'setting spray', 'brow pencil', 'rose blush', 'lip gloss',
+    'contour kit', 'retinol cream', 'bb cream', 'cleanser gentle',
+    'highlighter glow', 'mascara lengthening'
+  ];
+
+  // ── Elements
+  const searchWrapper  = document.getElementById('searchWrapper');
+  const searchToggle   = document.getElementById('searchToggle');
+  const searchInput    = document.getElementById('search-input');
+  const searchDropdown = document.getElementById('searchDropdown');
+  const sdResults      = document.getElementById('sdResults');
+
+  let kbdIndex = -1;
+  let debounceTimer;
+
+  function openSearch() {
+    searchWrapper.classList.add('open');
+    searchInput.focus();
+    renderDefault();
+    searchDropdown.classList.add('open');
+  }
+
+  function closeSearch() {
+    searchWrapper.classList.remove('open');
+    searchDropdown.classList.remove('open');
+    searchInput.value = '';
+    searchInput.blur();
+    kbdIndex = -1;
+  }
+
+  function renderDefault() {
+    sdResults.innerHTML = `
+      <div class="sd-section-title">Trending Searches</div>
+      <ul class="sd-suggestions" id="suggList">
+        ${SUGGESTIONS.slice(0,6).map(s => `
+          <li onclick="fillSearch('${s}')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>${s}
+          </li>`).join('')}
+      </ul>
+      <div class="sd-section-title">Featured Products</div>
+      <div class="sd-products">
+        ${PRODUCTS.slice(0,6).map(p => productCard(p)).join('')}
+      </div>
+    `;
+  }
+
+  function productCard(p) {
+    return `
+      <div class="sd-product-card">
+        <div class="sd-product-img">${p.emoji}</div>
+        <div class="sd-product-info">
+          <div class="sd-product-brand">${p.brand}</div>
+          <div class="sd-product-name">${p.name}</div>
+          <div class="sd-product-price">${p.price}</div>
+        </div>
+      </div>`;
+  }
+
+  function highlightMatch(text, query) {
+    if (!query) return text;
+    const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+    return text.replace(re, '<span class="highlight">$1</span>');
+  }
+
+  function renderResults(query) {
+    const q = query.toLowerCase().trim();
+    if (!q) { renderDefault(); return; }
+
+    // Filter suggestions
+    const matchedSugg = SUGGESTIONS.filter(s => s.includes(q)).slice(0, 5);
+
+    // Filter products
+    const matchedProds = PRODUCTS.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.tags.some(t => t.includes(q))
+    );
+
+    if (!matchedSugg.length && !matchedProds.length) {
+      sdResults.innerHTML = `
+        <div class="sd-empty">
+          <i class="fa-regular fa-face-frown-open"></i>
+          No results for "<strong style="color:var(--text)">${query}</strong>" — try a different term.
+        </div>`;
+      return;
+    }
+
+    sdResults.innerHTML = `
+      ${matchedSugg.length ? `
+        <div class="sd-section-title">Suggestions</div>
+        <ul class="sd-suggestions" id="suggList">
+          ${matchedSugg.map(s => `
+            <li onclick="fillSearch('${s}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              ${highlightMatch(s, q)}
+            </li>`).join('')}
+        </ul>` : ''}
+      ${matchedProds.length ? `
+        <div class="sd-section-title">Products (${matchedProds.length})</div>
+        <div class="sd-products">
+          ${matchedProds.map(p => `
+            <div class="sd-product-card">
+              <div class="sd-product-img">${p.emoji}</div>
+              <div class="sd-product-info">
+                <div class="sd-product-brand">${p.brand}</div>
+                <div class="sd-product-name">${highlightMatch(p.name, q)}</div>
+                <div class="sd-product-price">${p.price}</div>
+              </div>
+            </div>`).join('')}
+        </div>` : ''}
+    `;
+    kbdIndex = -1;
+  }
+
+  function fillSearch(text) {
+    searchInput.value = text;
+    renderResults(text);
+  }
+
+  // Toggle open/close
+  searchToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    searchWrapper.classList.contains('open') ? closeSearch() : openSearch();
+  });
+
+  // Keyup: debounced autocomplete
+  searchInput.addEventListener('keyup', (e) => {
+    if (e.key === 'Escape') { closeSearch(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') return; // handled in keydown
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => renderResults(searchInput.value), 120);
+  });
+
+  // Keyboard nav (arrows)
+  searchInput.addEventListener('keydown', (e) => {
+    const items = sdResults.querySelectorAll('.sd-suggestions li');
+    if (!items.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      kbdIndex = Math.min(kbdIndex + 1, items.length - 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      kbdIndex = Math.max(kbdIndex - 1, 0);
+    } else { return; }
+    items.forEach((el, i) => el.classList.toggle('kbd-active', i === kbdIndex));
+    if (kbdIndex >= 0) searchInput.value = items[kbdIndex].textContent.trim();
+  });
+
+  // Open dropdown when input gets focus
+  searchInput.addEventListener('focus', () => {
+    searchDropdown.classList.add('open');
+    if (!searchInput.value) renderDefault();
+  });
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    const inSearch = searchWrapper.contains(e.target) || searchDropdown.contains(e.target);
+    if (!inSearch) closeSearch();
+  });
+
+  // Profile dropdown
+  const profileBtn      = document.getElementById('profileBtn');
+  const profileDropdown = document.getElementById('profileDropdown');
+
+  profileBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = profileDropdown.classList.toggle('open');
+    profileBtn.classList.toggle('active', isOpen);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!profileBtn.closest('.user_profile').contains(e.target)) {
+      profileDropdown.classList.remove('open');
+      profileBtn.classList.remove('active');
+    }
+  });
+</script>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-search">
+    <div class="drawer-search-inner">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" placeholder="Search makeup, skincare…" autocomplete="off"/>
+    </div>
+  </div>
+
+    <div class="drawer-head">
+    <div class="drawer-user">
+      <div class="drawer-avatar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="drawer-user-info">
+        <div class="drawer-name">Arjun Sharma</div>
+        <div class="drawer-email">arjun@example.com</div>
+      </div>
+    </div>
+    <button class="drawer-close" id="drawerClose">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-section-title">Categories</div>
+  <ul class="drawer-nav">
+    <li><a href="#"><span class="d-icon">🎨</span>Foundation</a></li>
+    <li><a href="#"><span class="d-icon">💄</span>Lip Colour</a></li>
+    <li><a href="#"><span class="d-icon">👁️</span>Eye Makeup</a></li>
+    <li><a href="#"><span class="d-icon">✨</span>Skincare</a></li>
+    <li><a href="#"><span class="d-icon">💧</span>Serums</a></li>
+    <li><a href="#"><span class="d-icon">🧴</span>Cleansers</a></li>
+    <li><a href="#"><span class="d-icon">☀️</span>SPF & Sun</a></li>
+    <li><a href="#"><span class="d-icon">⭐</span>New Arrivals</a></li>
+  </ul>
+
+  <div class="drawer-divider"></div>
+
+  <div class="drawer-section-title">Account</div>
+  <ul class="drawer-nav">
+    <li><a href="#"><span class="d-icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>My Profile</a></li>
+    <li><a href="#"><span class="d-icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>My Orders</a></li>
+    <li><a href="#"><span class="d-icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>Wishlist</a></li>
+    <li><a href="#"><span class="d-icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>Payments</a></li>
+    <li><a href="#"><span class="d-icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Settings</a></li>
+  </ul>
+
+  <div class="drawer-divider"></div>
+
+  <a href="/cart" class="drawer-cart-row">
+    <span>🛍 View Cart</span>
+    <span class="cart-count">3 items</span>
+  </a>
+</div>
+
+</body>
+</html>

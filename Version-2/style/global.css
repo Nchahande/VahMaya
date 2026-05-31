@@ -1,0 +1,36 @@
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    :root {
+        /* Backgrounds — from warm cream palette */
+        --bg: #FFFFFF;
+        --surface: #F8F3EE;
+        --border: rgba(232, 232, 232, 0.6);
+        --icon:rgba(111, 111, 111, 0.6);
+
+        --text: #2C2420;
+        --solid :#eaeaea;
+        --muted: #5e5e5e;
+
+        /* Brand — cotton candy pink palette */
+        --accent: #D4607E;
+        --accent2: #F191AC;
+        --accent-light: #FAE6E7;
+
+
+        --radius: 14px;
+        --transition: 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background: var(--bg);
+        font-family: 'DM Sans', sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding-top: 100px;
+    }
